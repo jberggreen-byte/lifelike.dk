@@ -855,29 +855,25 @@
   // a, b, kroneradius, hoejde, type. Ud fra luftfoto med indtegnet skel og foto fra grundens nordostlige hjoerne.
   var TREES = [
     // Ens hoejde i hovedgruppen
-    [30.0, 19.7, 2.4, 10.0, 'open'],
-    [30.4, 14.6, 2.6, 10.0, 'open'],
-    [33.0, 10.2, 2.5, 10.0, 'thin'],
-    [36.2, 19.2, 3.1, 10.0, 'open'],
-    [37.2, 13.6, 3.1, 10.0, 'open'],
-    [43.0, 19.0, 3.3, 10.0, 'open'],
-    [43.5, 12.8, 2.9, 10.0, 'thin'],
-    [49.6, 18.8, 3.3, 10.0, 'open'],
-    [49.8, 12.5, 3.0, 10.0, 'open'],
+    [30.0, 19.7, 2.4, 10.0, 'open', 0],
+    [30.4, 14.6, 2.6, 10.0, 'open', 1],
+    [37.2, 13.6, 3.1, 10.0, 'open', 4],
+    [43.5, 12.8, 2.9, 10.0, 'thin', 6],
     // Lige inden for det oestlige hjoerne ved vejen
-    [1.2, 22.0, 3.4, 7.5, 'open']
+    [1.2, 22.0, 3.4, 7.5, 'open', 9]
   ];
 
   function buildTrees() {
     if (!state.trees || activeView === 'indretning') return;
     var colors = [0x6f806c, 0x7c8b75, 0x667862, 0x87947e];
     TREES.forEach(function (tr, i) {
+      var vi=tr.length>5?tr[5]:i;
       var a=tr[0], b=tr[1], r=tr[2], ht=tr[3], type=tr[4];
       var g=new THREE.Group();
       g.name='tree-'+(i+1);
       g.position.copy(toWorld(a,b,h(a,b)));
       g.scale.y=exag;
-      g.rotation.y=i*2.399;
+      g.rotation.y=vi*2.399;
       var trunkMat=mat(0x8b8377);
       var trunkH=ht*0.65;
       var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.12+ht*0.006,0.18+ht*0.012,trunkH+0.3,6),trunkMat);
@@ -919,7 +915,7 @@
         var ox=bl[0]*r, oz=bl[1]*r;
         var dist=Math.hypot(ox,oz);
         if(dist+cr>r*1.10 && dist>0){ox*=Math.max(0,r*1.10-cr)/dist;oz*=Math.max(0,r*1.10-cr)/dist;}
-        var crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),mat(colors[(i+j)%colors.length],{flatShading:true}));
+        var crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),mat(colors[(vi+j)%colors.length],{flatShading:true}));
         crown.position.set(ox,cy,oz);
         crown.scale.set(cr,ry,cr*0.94);
         crown.castShadow=true; crown.receiveShadow=true;
