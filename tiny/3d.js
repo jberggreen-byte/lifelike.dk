@@ -855,8 +855,8 @@
   // a, b, kroneradius, hoejde, type. Ud fra luftfoto med indtegnet skel og foto fra grundens nordostlige hjoerne.
   var TREES = [
     // Ens hoejde i hovedgruppen
-    [30.0, 19.7, 2.4, 10.0, 'open', 0],
-    [30.4, 14.6, 2.6, 10.0, 'open', 1],
+    [30.0, 17.7, 2.4, 10.0, 'open', 0],
+    [30.4, 12.6, 2.6, 10.0, 'open', 1],
     [37.2, 13.6, 3.1, 10.0, 'open', 4],
     [43.5, 12.8, 2.9, 10.0, 'thin', 6],
     // Lige inden for det oestlige hjoerne ved vejen
