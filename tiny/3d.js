@@ -1657,4 +1657,15 @@
     },
     HOUSE_L: HOUSE_L, HOUSE_W: HOUSE_W
   };
+
+  // Tidslinje over 3D-visningen
+  (function () {
+    var panel = document.getElementById('projectTimeline');
+    var button = document.getElementById('projectTimelineToggle');
+    if (!panel || !button) return;
+    button.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
 })();
